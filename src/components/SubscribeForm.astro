@@ -2,33 +2,44 @@
 interface Props {
   heading?: string;
   subtext?: string;
+  compact?: boolean;
 }
 
 const {
   heading = 'Subscribe to new textile notes',
   subtext = 'Practical breakdowns on fibers, weaves, dyeing, and early access to upcoming courses.',
+  compact = false,
 } = Astro.props;
 ---
-<section id="subscribe" class="newsletter-box" aria-labelledby="subscribe-heading">
-  <h2 id="subscribe-heading" style="margin:0 0 0.35rem;">{heading}</h2>
-  <p style="margin:0;color:var(--muted);">{subtext}</p>
+<section
+  id={compact ? 'footer-subscribe' : 'subscribe'}
+  class:list={['newsletter-box', compact && 'newsletter-box--compact']}
+  aria-labelledby={compact ? 'footer-subscribe-heading' : 'subscribe-heading'}
+>
+  <h2 id={compact ? 'footer-subscribe-heading' : 'subscribe-heading'} style="margin:0 0 0.35rem;font-size:1.15rem;">
+    {heading}
+  </h2>
+  <p style="margin:0;color:var(--muted);font-size:0.95rem;">{subtext}</p>
   <!-- Replace action URL with your Buttondown / Beehiiv / Mailchimp form endpoint -->
   <form class="newsletter-form" action="https://buttondown.com/api/emails/embed-subscribe/YOUR_USERNAME" method="post">
-    <label for="email-input" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;">Email address</label>
-    <input id="email-input" type="email" name="email" required placeholder="you@example.com" />
+    <label for={compact ? 'footer-email-input' : 'email-input'} style="position:absolute;width:1px;height:1px;overflow:hidden;">
+      Email address
+    </label>
+    <input id={compact ? 'footer-email-input' : 'email-input'} type="email" name="email" required placeholder="you@example.com" />
     <button class="btn" type="submit">Subscribe</button>
   </form>
-  <p class="subscribe-status" role="status" style="margin:0.6rem 0 0;font-size:0.9rem;color:var(--muted);"></p>
+  <p class="subscribe-status" role="status" style="margin:0.55rem 0 0;font-size:0.88rem;color:var(--muted);"></p>
 </section>
 <script>
-  const form = document.querySelector('.newsletter-form');
-  const status = document.querySelector('.subscribe-status');
-  if (form && form.getAttribute('action')?.includes('YOUR_USERNAME')) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (status) {
-        status.textContent = 'Connect your newsletter provider action URL in SubscribeForm.astro before launching.';
-      }
-    });
-  }
+  document.querySelectorAll('.newsletter-form').forEach((form) => {
+    const status = form.parentElement?.querySelector('.subscribe-status');
+    if (form.getAttribute('action')?.includes('YOUR_USERNAME')) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (status) {
+          status.textContent = 'Connect your newsletter provider action URL in SubscribeForm.astro before launching.';
+        }
+      });
+    }
+  });
 </script>

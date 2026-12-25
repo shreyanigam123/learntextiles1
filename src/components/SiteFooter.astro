@@ -1,0 +1,63 @@
+---
+import SubscribeForm from './SubscribeForm.astro';
+
+const year = new Date().getFullYear();
+---
+<footer class="site-footer" aria-label="Site footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="/">LearnTextiles</a>
+        <p>
+          Practical notes on fibers, weave structures, dyeing, and quality diagnostics—built for
+          engineers, buyers, and makers.
+        </p>
+        <p class="footer-domain">learntextiles.org</p>
+      </div>
+
+      <div class="footer-newsletter">
+        <SubscribeForm
+          compact={true}
+          heading="Get new textile notes"
+          subtext="Occasional dispatches and early waitlist access when courses open."
+        />
+      </div>
+    </div>
+
+    <div class="footer-grid">
+      <div>
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/blog">All Blog Posts</a></li>
+          <li><a href="/courses">Courses &amp; Waitlist</a></li>
+          <li><a href="/about">About</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Topics</h3>
+        <ul>
+          <li><a href="/blog">Fiber Science</a></li>
+          <li><a href="/blog">Weaving &amp; Structures</a></li>
+          <li><a href="/blog">Dyeing &amp; Finishing</a></li>
+          <li><a href="/blog">Testing &amp; QC</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Legal &amp; Info</h3>
+        <ul>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Use</a></li>
+          <li><a href="/#subscribe">Email Preferences</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {year} LearnTextiles. All rights reserved.</p>
+      <p>Hosted on Vercel · Source on GitHub</p>
+    </div>
+  </div>
+</footer>

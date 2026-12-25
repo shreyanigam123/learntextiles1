@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import SiteFooter from '../components/SiteFooter.astro';
 
 interface Props {
   title: string;
@@ -31,10 +32,6 @@ const { title, description = 'Textiles notes, fiber & weave breakdowns, and upco
     <main>
       <slot />
     </main>
-    <footer class="site-footer">
-      <div class="container">
-        <p>© {new Date().getFullYear()} LearnTextiles (learntextiles.org). Built with Astro.</p>
-      </div>
-    </footer>
+    <SiteFooter />
   </body>
 </html>

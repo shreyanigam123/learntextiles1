@@ -1,0 +1,70 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SubscribeForm from '../components/SubscribeForm.astro';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const courses = await getCollection('courses');
+---
+<BaseLayout title="Home">
+  <section class="hero">
+    <div class="container">
+      <span class="badge">learntextiles.org</span>
+      <h1>Practical textile writing, swatch notes, and future courses.</h1>
+      <p>
+        Publish illustrated articles on fibers, structures, and finishing—grow a subscriber list—and
+        launch structured courses when you are ready.
+      </p>
+      <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+        <a class="btn" href="/blog">Read the blog</a>
+        <a class="btn" style="background:var(--ink);" href="/courses">Explore courses</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2 style="margin:0;">Latest posts</h2>
+        <a href="/blog">All posts →</a>
+      </div>
+      <div class="grid">
+        {posts.map((post) => (
+          <article class="card">
+            {post.data.coverImage && (
+              <img src={post.data.coverImage} alt={post.data.coverAlt ?? post.data.title} />
+            )}
+            <span class="badge">{post.data.category}</span>
+            <h3 style="margin:0;"><a href={`/blog/${post.id}`}>{post.data.title}</a></h3>
+            <p style="margin:0;color:var(--muted);">{post.data.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+    <SubscribeForm />
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2 style="margin:0;">Upcoming courses</h2>
+        <a href="/courses">Course roadmap →</a>
+      </div>
+      <div class="grid">
+        {courses.map((course) => (
+          <article class="card">
+            <span class="badge">{course.data.status}</span>
+            <h3 style="margin:0;">{course.data.title}</h3>
+            <p style="margin:0;color:var(--muted);">{course.data.summary}</p>
+            <p style="margin:0;font-size:0.9rem;">{course.data.duration} · {course.data.priceLabel}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

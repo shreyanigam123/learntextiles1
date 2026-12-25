@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Textiles notes, fiber & weave breakdowns, and upcoming courses on LearnTextiles.' } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | LearnTextiles</title>
+    <meta name="description" content={description} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a class="brand" href="/">LearnTextiles</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="/blog">Blog</a>
+          <a href="/courses">Courses</a>
+          <a href="/about">About</a>
+          <a href="/#subscribe">Subscribe</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <p>© {new Date().getFullYear()} LearnTextiles (learntextiles.org). Built with Astro.</p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420">
+  <rect width="800" height="420" fill="#e6efed"/>
+  <g stroke="#1d4e46" stroke-width="2" fill="none" opacity="0.75">
+    <path d="M0 70 H800 M0 140 H800 M0 210 H800 M0 280 H800 M0 350 H800"/>
+    <path d="M100 0 V420 M200 0 V420 M300 0 V420 M400 0 V420 M500 0 V420 M600 0 V420 M700 0 V420"/>
+  </g>
+  <rect x="140" y="130" width="520" height="160" rx="12" fill="#ffffff" stroke="#1d4e46" stroke-width="2"/>
+  <text x="400" y="200" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="#1b2220">LearnTextiles</text>
+  <text x="400" y="242" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" fill="#525e59">Replace with macro fabric &amp; weave photos in public/images/</text>
+</svg>

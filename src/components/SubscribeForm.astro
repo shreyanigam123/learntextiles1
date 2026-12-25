@@ -1,0 +1,34 @@
+---
+interface Props {
+  heading?: string;
+  subtext?: string;
+}
+
+const {
+  heading = 'Subscribe to new textile notes',
+  subtext = 'Practical breakdowns on fibers, weaves, dyeing, and early access to upcoming courses.',
+} = Astro.props;
+---
+<section id="subscribe" class="newsletter-box" aria-labelledby="subscribe-heading">
+  <h2 id="subscribe-heading" style="margin:0 0 0.35rem;">{heading}</h2>
+  <p style="margin:0;color:var(--muted);">{subtext}</p>
+  <!-- Replace action URL with your Buttondown / Beehiiv / Mailchimp form endpoint -->
+  <form class="newsletter-form" action="https://buttondown.com/api/emails/embed-subscribe/YOUR_USERNAME" method="post">
+    <label for="email-input" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;">Email address</label>
+    <input id="email-input" type="email" name="email" required placeholder="you@example.com" />
+    <button class="btn" type="submit">Subscribe</button>
+  </form>
+  <p class="subscribe-status" role="status" style="margin:0.6rem 0 0;font-size:0.9rem;color:var(--muted);"></p>
+</section>
+<script>
+  const form = document.querySelector('.newsletter-form');
+  const status = document.querySelector('.subscribe-status');
+  if (form && form.getAttribute('action')?.includes('YOUR_USERNAME')) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (status) {
+        status.textContent = 'Connect your newsletter provider action URL in SubscribeForm.astro before launching.';
+      }
+    });
+  }
+</script>

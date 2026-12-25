@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SubscribeForm from '../components/SubscribeForm.astro';
+
+const courses = await getCollection('courses');
+---
+<BaseLayout title="Courses">
+  <section class="section">
+    <div class="container">
+      <h1>Courses</h1>
+      <p style="color:var(--muted);max-width:60ch;">
+        Planned cohort and self-paced textile modules. When ready to sell, wire each card's checkout URL
+        to your payment/LMS provider.
+      </p>
+      <div class="grid">
+        {courses.map((course) => (
+          <article class="card">
+            <span class="badge">{course.data.status}</span>
+            <h2 style="margin:0;font-size:1.25rem;">{course.data.title}</h2>
+            <p style="margin:0;color:var(--muted);">{course.data.summary}</p>
+            <p style="margin:0;font-size:0.9rem;">{course.data.level} · {course.data.duration} · {course.data.priceLabel}</p>
+            <a class="btn" href={course.data.checkoutUrl ?? '/#subscribe'}>Join waitlist</a>
+          </article>
+        ))}
+      </div>
+      <SubscribeForm heading="Get notified when courses open" />
+    </div>
+  </section>
+</BaseLayout>
